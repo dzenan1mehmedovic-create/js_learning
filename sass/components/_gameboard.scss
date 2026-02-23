@@ -1,0 +1,100 @@
+@use '../abstracts/mixins' as *;
+
+/* gameboard layout*/
+
+.gameboard {
+  @include flexCenter;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+
+
+.gameboard__square {
+  width: 80px;
+  height: 80px;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+  @include flexCenter;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease,
+              outline 0.2s ease;
+  box-shadow:
+  0 8px 18px rgba(0, 0, 0, 0.6),
+  inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+
+  img {
+    width: 60px;
+    height: 60px;
+    pointer-events: none; // klik ide na square, ne na img
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* comp izbor */
+
+.gameboard__square.active {
+  outline: 4px solid #00ffcc;
+  background-color: rgba(0, 255, 204, 0.15);
+  transform: scale(1.05);
+}
+
+/* win/lose*/
+
+.gameboard.win .gameboard__square {
+  outline-color: #2ecc71; 
+}
+
+.gameboard.lose .gameboard__square {
+  outline-color: #e74c3c; 
+}
+
+
+
+#resultMsg.win {
+  color: #2ecc71;
+}
+
+#resultMsg.lose {
+  color: #e74c3c;
+}
+
+#resultMsg.draw {
+  color: #f1c40f;
+}
+
+/* player pick anim.*/
+
+.gameboard__square.player-active {
+  animation: playerPick 0.4s ease;
+  outline: 4px solid #ffffff;
+}
+
+@keyframes playerPick {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+/* UI block during countdown*/
+
+.gameboard.blocked {
+  pointer-events: none; // nema klika ni hovera
+  opacity: 0.5;
+  filter: blur(1px);
+}
